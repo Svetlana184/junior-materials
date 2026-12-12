@@ -31,6 +31,7 @@ dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
 ```
 
 ### Установление связи с БД
+Создать папку Models
 ```
 dotnet ef dbcontext scaffold "Host=localhost;Port=5432;Database=postgres;Username=postgres;Password=1234" Npgsql.EntityFrameworkCore.PostgreSQL --schema schema_name --output-dir Models --force
 ```
