@@ -16,6 +16,11 @@ API
 dotnet new webapi -controllers -o MyApp 
 ```
 
+### Переход в проект
+```
+cd MyApp
+```
+
 ### Установка зависимостей
 
 Для работы с базой данных
