@@ -1,6 +1,9 @@
 создание консольного приложения
 dotnet new console -o MyFirstApp
 
+создание приложения API
+dotnet new webapi -controllers -o MyAPI 
+
 установка зависимостей для API
 dotnet add package Microsoft.EntityFrameworkCore.Design
 dotnet add package Microsoft.EntityFrameworkCore.Tools
