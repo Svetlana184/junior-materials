@@ -38,3 +38,5 @@ const stack = {
     databases: ["PostgreSQL"]
 };
 ```
+
+<img src="https://github.com/Svetlana184/junior-materials/blob/main/assets/readme_pic.jpg" width="50%" alt="самая важная часть">
