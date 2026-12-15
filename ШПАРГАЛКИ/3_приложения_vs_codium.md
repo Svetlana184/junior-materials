@@ -42,7 +42,8 @@ dotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson
 ```
 dotnet tool install --global dotnet-ef
 ```
-
+Перенос бд в код
 ```
-dotnet ef dbcontext scaffold "Host=localhost;Port=5432;Database=postgres;Username=postgres;Password=1234" Npgsql.EntityFrameworkCore.PostgreSQL --schema schema_name --output-dir Models --force
+dotnet ef dbcontext scaffold "Host=localhost;Port=5432;Database=postgres;Username=postgres;Password=1234" Npgsql.EntityFrameworkCore.PostgreSQL --schema schema_name
 ```
+Перенести новые классы в папку Models
