@@ -29,7 +29,7 @@ dotnet add package Microsoft.EntityFrameworkCore.Design
 dotnet add package Microsoft.EntityFrameworkCore.Tools
 dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
 ```
-Библиотеки для API
+Библиотеки для работы с токенами
 ```
 dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer 
 dotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson   
