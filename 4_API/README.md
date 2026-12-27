@@ -1,3 +1,5 @@
+**Минимальный код для API**: https://github.com/Svetlana184/MinimalFactoryAPI
+
 **Ссылка на код API**: https://github.com/Svetlana184/FactoryAPI/tree/main/FactoryAPI
 
 # Алгоритм действий для создания API
@@ -9,7 +11,7 @@
 
 ### Создание проектов
 
-Открыть терминал: **ctrl + ~** или **view -> terminal**
+Открыть терминал: **ctrl** **+** **~** или **view -> terminal**
 
 В терминале:
 ```
@@ -134,14 +136,13 @@ app.UseStatusCodePages(async res =>
     {
         400 => "Некорректный запрос",
         401 => "Требуется авторизация",
-        403 => "Доступ запрещён",
         404 => "Ресурс не найден",
-        405 => "Метод не поддерживается",
         409 => "Конфликт данных",
-        _   => "Ошибка запроса"
+        500 => "Ошибка на сервере",
+        _ => "Ошибка запроса"
     };
 
-    await response.WriteAsJsonAsync(new { success = false, status, error = message });
+    await response.WriteAsJsonAsync(new {sucess = false, status, error = message});
 });
 ```
 
@@ -245,14 +246,12 @@ public partial class Workshop
 ### Контроллер EquipmentController
 
 ```
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace FactoryAPI.Controllers;
 
 [ApiController]
-[Authorize]
 [Route("api/equipment")]
 public class EquipmentController : ControllerBase
 {
@@ -273,58 +272,22 @@ public class EquipmentController : ControllerBase
         return eq is null ? NotFound() : Ok(eq);
     }
 
-    [HttpGet("{id}/orders")]
-    public async Task<IActionResult> GetHistoryOrders(string id)
-    {
-        if (!await _db.Equipments.AnyAsync(e => e.EquipmentNumber == id))
-            return NotFound("Оборудование не найдено");
-
-        var data = await _db.WorkOrders
-            .Where(o => o.EquipmentNumber == id)
-            .ToListAsync();
-        return Ok(data);
-    }
-
-    [HttpGet("{id}/schedule")]
-    public async Task<IActionResult> GetHistorySchedule(string id)
-    {
-        if (!await _db.Equipments.AnyAsync(e => e.EquipmentNumber == id))
-            return NotFound("Оборудование не найдено");
-
-        var data = await _db.Schedules
-            .Where(s => s.EquipmentNumber == id)
-            .ToListAsync();
-        return Ok(data);
-    }
-
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] Equipment eq)
     {
-        if (await _db.Equipments.AnyAsync(e => e.EquipmentNumber == eq.EquipmentNumber))
-            return Conflict("Оборудование с таким инвентарным номером уже существует");
-
         _db.Equipments.Add(eq);
         await _db.SaveChangesAsync();
         return Ok();
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(string id, [FromBody] Equipment dto)
+    public async Task<IActionResult> Update(string id, [FromBody] Equipment eq)
     {
-        var eq = await _db.Equipments.FindAsync(id);
-        if (eq is null) return NotFound();
+        var old_eq = await _db.Equipments.FindAsync(id);
+        if (old_eq is null) return NotFound();
 
-        eq.Name = dto.Name;
-        eq.Model = dto.Model;
-        eq.ZavodNumber = dto.ZavodNumber;
-        eq.CommissionDate = dto.CommissionDate;
-        eq.WorkDate = dto.WorkDate;
-        eq.WorkshopId = dto.WorkshopId;
-        eq.Status = dto.Status;
-        eq.PassportLink = dto.PassportLink;
-        eq.Manufacturer = dto.Manufacturer;
-        eq.GarantiaDate = dto.GarantiaDate;
-
+        _db.Entry(old_eq).CurrentValues.SetValues(eq);
+        old_eq.EquipmentNumber = id;
         await _db.SaveChangesAsync();
         return Ok(eq);
     }
@@ -332,19 +295,15 @@ public class EquipmentController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(string id)
     {
-        var eq = await _db.Equipments.FindAsync(id);
-        if (eq is null) return NotFound();
+        var old_eq = await _db.Equipments.FindAsync(id);
+        if (old_eq is null) return NotFound();
 
-        if (await _db.WorkOrders.AnyAsync(o => o.EquipmentNumber == id))
-            return Conflict("Оборудование нельзя удалить, так как у него есть связанные заявки");
-        if (await _db.Schedules.AnyAsync(o => o.EquipmentNumber == id))
-            return Conflict("Оборудование нельзя удалить, так как у него есть связанное расписание");
-
-        _db.Equipments.Remove(eq);
+        _db.Equipments.Remove(old_eq);
         await _db.SaveChangesAsync();
         return NoContent();
     }
 }
 ```
+Остальные контроллеры по образцу EquipmentController
 
 ### Удаляем WeatherForecast класс и контроллер
