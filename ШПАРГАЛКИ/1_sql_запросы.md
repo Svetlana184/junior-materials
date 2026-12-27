@@ -36,3 +36,18 @@ create table имя_таблицы (
 
 
 ** [] - необязательные параметры
+
+## Изменение таблицы SQL
+
+Добавить новый столбец - первичный ключ
+```
+alter table journal add column id serial primary key;
+```
+Добавить новый столбец - внешний ключ
+```
+alter table request add column equipment_number varchar(35) references equipment(equipment_number);
+```
+Сделать столбец первичным ключом
+```
+alter table types_to add primary key(code);
+```
