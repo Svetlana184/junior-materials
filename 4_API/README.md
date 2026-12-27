@@ -1,6 +1,6 @@
 **Минимальный код для API**: https://github.com/Svetlana184/MinimalFactoryAPI
 
-**Ссылка на код API**: https://github.com/Svetlana184/FactoryAPI/tree/main/FactoryAPI
+**Ссылка на код API**: https://github.com/Svetlana184/FactoryAPI
 
 # Алгоритм действий для создания API
 
