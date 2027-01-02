@@ -64,6 +64,11 @@ dotnet ef dbcontext scaffold "Host=localhost;Port=5432;Database=postgres;Usernam
 "ConnectionStrings": {"DefaultConnection": "Host=localhost;Port=5432;Database=postgres;Username=postgres;Password=1234"}
 ```
 ### Создать класс AuthOptions.cs
+Можно либо скопировать любой из классов, либо набрать в терминале
+```
+dotnet new class
+```
+Написать в файл:
 ```
 using System;
 using System.Collections.Generic;
@@ -198,7 +203,8 @@ app.MapPost("/api/login", async (User us, PostgresContext db) =>
         middle_name = user.MiddleName,
         surname = user.Surname,
         role = role?.Name,
-        workshop = workshop?.Name
+        workshop = workshop?.Name,
+        workshop_id = user.IdWorkshop
     };
     return Results.Json(response);
 });
@@ -244,7 +250,11 @@ public partial class Workshop
     - получить все бригады
 
 ### Контроллер EquipmentController
-
+Либо скопировать WeatherForecastController, либо набрать в терминале
+```
+dotnet new apicontroller
+```
+Написать
 ```
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

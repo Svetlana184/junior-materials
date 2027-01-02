@@ -3,7 +3,7 @@
 # Алгоритм действий для создания настольного приложения
 
 ### Проверить настройку vs codium
-1. Установить расширения **C#**, **.NET Install Tool** и **Avalonia for VSCode**
+1. Установить расширения **C#**, **.NET Install Tool**, **Avalonia for VSCode**, **C# Dev Tools**
 2. Скачать SDK: вверху в поисковой строке выбрать **Show and Run Commands** -> **.NET Install Tool: Install the .NET SDK System-Wide**
 3. В терминале:
 ```
